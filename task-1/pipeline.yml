@@ -1,0 +1,193 @@
+# GitHub Actions design. Inactive in task-1/. For a real application, copy to
+# .github/workflows/release.yml only after meeting the setup in README.md.
+# UNTESTED IN GITHUB/AWS. "make" commands are pseudocode contracts for the
+# future application repo. These fail closed if the targets do not exist.
+name: Placement portal release
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: placement-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Unit tests and lint (pseudocode)
+        run: make lint test
+      - name: Isolated PostgreSQL tests including parallel retries (pseudocode)
+        run: make test-integration
+
+  publish:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Build once from the tested commit (Dockerfile required)
+        run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t portal:ci .
+      - name: Request short-lived ECR credentials
+        uses: aws-actions/configure-aws-credentials@8df5847569e6427dd6c4fb1cf565c83acfa8afa7 # v6.0.0
+        with:
+          role-to-assume: ${{ vars.BUILD_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Push to immutable ECR repository and resolve its digest
+        id: push
+        env:
+          REGISTRY: ${{ vars.ECR_REGISTRY }}
+          REPO: ${{ vars.ECR_REPOSITORY }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          docker tag portal:ci "$REGISTRY/$REPO:$tag"
+          docker push "$REGISTRY/$REPO:$tag"
+          digest=$(aws ecr describe-images --repository-name "$REPO" --image-ids "imageTag=$tag" \
+            --query 'imageDetails[0].imageDigest' --output text)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "image=$REGISTRY/$REPO@$digest" >> "$GITHUB_OUTPUT"
+
+  staging:
+    needs: publish
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: &deploy_permissions
+      contents: read
+      id-token: write
+    # Each environment supplies its OWN role, cluster, service and URL.
+    env: &release_env
+      IMAGE: ${{ needs.publish.outputs.image }}
+      CLUSTER: ${{ vars.ECS_CLUSTER }}
+      SERVICE: ${{ vars.ECS_SERVICE }}
+      URL: ${{ vars.BASE_URL }}
+    steps: &release_steps
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Assume only this environment's deployment role
+        uses: aws-actions/configure-aws-credentials@8df5847569e6427dd6c4fb1cf565c83acfa8afa7 # v6.0.0
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Check current release and capture its exact task revision and digest
+        id: before
+        run: |
+          set -euo pipefail
+          [[ "$URL" == https://* && "$IMAGE" =~ @sha256:[a-f0-9]{64}$ ]]
+          cat > "$RUNNER_TEMP/check-release" <<'CHECK'
+          set -euo pipefail
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+          state=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE")
+          jq -e --arg arn "$1" '
+            (.failures | length) == 0 and
+            (.services[0] | .taskDefinition == $arn and .desiredCount > 0 and
+              .runningCount == .desiredCount and (.deployments | length) == 1 and
+              .deployments[0].rolloutState == "COMPLETED")
+          ' <<< "$state" >/dev/null
+          for attempt in 1 2 3; do
+            code=$(curl --proto '=https' --connect-timeout 3 --max-time 6 \
+              --silent --show-error -o /dev/null -w '%{http_code}' "$URL/readyz")
+            echo "Probe $attempt returned $code"
+            [[ "$code" == 200 ]]
+            sleep 3
+          done
+          CHECK
+          old=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" \
+            --query 'services[0].taskDefinition' --output text)
+          bash "$RUNNER_TEMP/check-release" "$old"
+          aws ecs describe-task-definition --task-definition "$old" \
+            --query taskDefinition > "$RUNNER_TEMP/old.json"
+          jq -e '
+            [.containerDefinitions[] | select(.name == "api" or .name == "writer")] |
+            (map(.name) | sort) == ["api","writer"] and
+            (map(.image) | unique | length) == 1 and
+            (.[0].image | test("@sha256:[a-f0-9]{64}$"))
+          ' "$RUNNER_TEMP/old.json" >/dev/null
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          echo "Previous revision: $old" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.containerDefinitions[] | select(.name=="api") | .image' \
+            "$RUNNER_TEMP/old.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Register the same immutable image in both containers
+        id: candidate
+        run: |
+          set -euo pipefail
+          jq --arg image "$IMAGE" '
+            del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,
+                .registeredAt,.registeredBy,.deregisteredAt) |
+            (.containerDefinitions[] | select(.name=="api" or .name=="writer").image) = $image
+          ' "$RUNNER_TEMP/old.json" > "$RUNNER_TEMP/new.json"
+          new=$(aws ecs register-task-definition --cli-input-json "file://$RUNNER_TEMP/new.json" \
+            --query taskDefinition.taskDefinitionArn --output text)
+          [[ "$new" == arn:* ]]
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "Candidate: $new ($IMAGE)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Roll out, wait for the candidate and check HTTPS health
+        id: roll
+        env:
+          NEW: ${{ steps.candidate.outputs.new }}
+        run: |
+          set -euo pipefail
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --task-definition "$NEW" \
+            --deployment-configuration 'deploymentCircuitBreaker={enable=true,rollback=true},maximumPercent=200,minimumHealthyPercent=100' \
+            > /dev/null
+          # ECS may become stable on the OLD revision after automatic rollback.
+          # The checker therefore also requires the candidate's exact ARN.
+          bash "$RUNNER_TEMP/check-release" "$NEW"
+
+      - name: Submit a synthetic retry and verify one committed row (pseudocode)
+        id: smoke
+        timeout-minutes: 4
+        run: make smoke BASE_URL="$URL"
+
+      - name: Restore known revision after a failed rollout or smoke test
+        if: ${{ failure() && (steps.roll.outcome == 'failure' || steps.smoke.outcome == 'failure') }}
+        env:
+          OLD: ${{ steps.before.outputs.old }}
+        run: |
+          set -euo pipefail
+          [[ "$OLD" == arn:* ]]
+          echo "::error::Release failed. Restoring $OLD and verifying recovery."
+          # Re-selecting the same ARN is safe if the ECS circuit breaker acted.
+          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" \
+            --task-definition "$OLD" > /dev/null
+          bash "$RUNNER_TEMP/check-release" "$OLD"
+          echo "Recovered $OLD. Promotion blocked." >> "$GITHUB_STEP_SUMMARY"
+          # No continue-on-error. The original failed step keeps the job red.
+
+  production:
+    needs: [publish, staging]
+    environment: production  # Configure required reviewers outside this file.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: *deploy_permissions
+    env: *release_env
+    # Identical digest and health/rollback logic, with production variables.
+    steps: *release_steps

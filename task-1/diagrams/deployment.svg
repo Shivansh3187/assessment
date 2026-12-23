@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1520" width="1440" height="1520" role="img" aria-labelledby="title desc"><title id="title">AWS deployment across two Availability Zones</title><desc id="desc">A Route 53 alias resolves the public load balancer. Fargate tasks in two private subnets accept requests through SQS and write through the RDS endpoint. A private synchronous standby takes over if the primary fails.</desc>
+<rect x="0" y="0" width="1440" height="1520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1440" height="116" rx="0" fill="#112D46" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="116" rx="0" fill="#46D1B5" stroke="none" stroke-width="2"/>
+<text x="51" y="38" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#85E2CD" font-weight="700" text-anchor="start" letter-spacing="1.5">PLACEMENT PORTAL     /     01     AWS DEPLOYMENT</text>
+<text x="49" y="87" font-family="Arial, Liberation Sans, sans-serif" font-size="40" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">How an application reaches PostgreSQL</text>
+<text x="1384" y="82" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#DEF3FB" font-weight="700" text-anchor="end" letter-spacing="0">09:00–09:30  /  200 requests per second</text>
+<rect x="66" y="144" width="523" height="102" rx="16" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="94" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Amazon Route 53</text>
+<text x="94" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">A alias for the public load balancer</text>
+<rect x="850" y="144" width="524" height="102" rx="16" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="881" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Student browser</text>
+<text x="881" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">api.placements.example</text>
+<polyline points="590,205 847,205" fill="none" stroke="#1D59A5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10,9"/>
+<polygon points="847,205 831.0,213.0 831.0,197.0" fill="#1D59A5"/>
+<text x="719" y="187" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="middle" letter-spacing="0">DNS answer</text>
+<rect x="30" y="275" width="1380" height="1088" rx="24" fill="#F9FBFD" stroke="#C6D6E4" stroke-width="2"/>
+<text x="61" y="314" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0.5">VPC    10.0.0.0/16</text>
+<polyline points="1112,247 1112,330 372,330 372,366" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="372,366 364.0,350.0 380.0,350.0" fill="#076C61"/>
+<polyline points="1068,330 1068,366" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1068,366 1060.0,350.0 1076.0,350.0" fill="#076C61"/>
+<text x="719" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#076C61" font-weight="700" text-anchor="middle" letter-spacing="0">HTTPS 443  •  0.0.0.0/0 → sg-alb</text>
+<rect x="65" y="368" width="614" height="182" rx="16" fill="#EDF5FF" stroke="#AAC8EA" stroke-width="2"/>
+<text x="91" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="1">ZONE A    /    PUBLIC</text>
+<text x="652" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">10.0.1.0/24</text>
+<text x="91" y="451" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Application Load Balancer</text>
+<text x="91" y="491" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">One shared ALB  •  ACM certificate  •  TLS</text>
+<text x="91" y="525" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Default route  0.0.0.0/0 → internet gateway</text>
+<polyline points="372,552 372,625" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="372,625 364.0,609.0 380.0,609.0" fill="#076C61"/>
+<text x="355" y="595" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#076C61" font-weight="700" text-anchor="end" letter-spacing="0">HTTPS 8443</text>
+<text x="389" y="595" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">sg-alb → sg-app</text>
+<rect x="65" y="627" width="614" height="274" rx="16" fill="#ECF8F4" stroke="#A3D6CA" stroke-width="2"/>
+<text x="91" y="665" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0.7">ZONE A    /    PRIVATE APP</text>
+<text x="652" y="665" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="end" letter-spacing="0">10.0.11.0/24</text>
+<text x="91" y="712" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Amazon ECS on Fargate</text>
+<text x="91" y="750" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">6 peak tasks  •  API + writer  •  /readyz</text>
+<rect x="87" y="775" width="570" height="103" rx="10" fill="#FFFFFF" stroke="#D2C7E9" stroke-width="2"/>
+<text x="107" y="814" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#5D4496" font-weight="700" text-anchor="start" letter-spacing="0">SQS FIFO via private endpoint</text>
+<text x="107" y="852" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">API sends. Writer polls on HTTPS 443.</text>
+<polyline points="372,903 372,973" fill="none" stroke="#1D59A5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="372,973 364.0,957.0 380.0,957.0" fill="#1D59A5"/>
+<text x="355" y="947" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">TLS 5432</text>
+<text x="389" y="947" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0">sg-app → sg-db</text>
+<rect x="761" y="368" width="614" height="182" rx="16" fill="#EDF5FF" stroke="#AAC8EA" stroke-width="2"/>
+<text x="787" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="1">ZONE B    /    PUBLIC</text>
+<text x="1348" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">10.0.2.0/24</text>
+<text x="787" y="451" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Application Load Balancer</text>
+<text x="787" y="491" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">One shared ALB  •  ACM certificate  •  TLS</text>
+<text x="787" y="525" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Default route  0.0.0.0/0 → internet gateway</text>
+<polyline points="1068,552 1068,625" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1068,625 1060.0,609.0 1076.0,609.0" fill="#076C61"/>
+<text x="1051" y="595" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#076C61" font-weight="700" text-anchor="end" letter-spacing="0">HTTPS 8443</text>
+<text x="1085" y="595" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">sg-alb → sg-app</text>
+<rect x="761" y="627" width="614" height="274" rx="16" fill="#ECF8F4" stroke="#A3D6CA" stroke-width="2"/>
+<text x="787" y="665" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0.7">ZONE B    /    PRIVATE APP</text>
+<text x="1348" y="665" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="end" letter-spacing="0">10.0.12.0/24</text>
+<text x="787" y="712" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Amazon ECS on Fargate</text>
+<text x="787" y="750" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">6 peak tasks  •  API + writer  •  /readyz</text>
+<rect x="783" y="775" width="570" height="103" rx="10" fill="#FFFFFF" stroke="#D2C7E9" stroke-width="2"/>
+<text x="803" y="814" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#5D4496" font-weight="700" text-anchor="start" letter-spacing="0">SQS FIFO via private endpoint</text>
+<text x="803" y="852" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">API sends. Writer polls on HTTPS 443.</text>
+<polyline points="1068,903 1068,973" fill="none" stroke="#1D59A5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1068,973 1060.0,957.0 1076.0,957.0" fill="#1D59A5"/>
+<text x="1051" y="947" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">TLS 5432</text>
+<text x="1085" y="947" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0">sg-app → sg-db</text>
+<rect x="65" y="975" width="1310" height="94" rx="15" fill="#112D46" stroke="none" stroke-width="2"/>
+<text x="720" y="1013" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0">Amazon RDS for PostgreSQL  /  one writer DNS endpoint</text>
+<text x="720" y="1048" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#E1EEFA" font-weight="400" text-anchor="middle" letter-spacing="0">Both zones use the current primary. Reconnect and resolve DNS again after promotion.</text>
+<polyline points="372,1070 372,1128" fill="none" stroke="#1D59A5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="372,1128 364.0,1112.0 380.0,1112.0" fill="#1D59A5"/>
+<polyline points="1068,1070 1068,1128" fill="none" stroke="#1D59A5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10,9"/>
+<polygon points="1068,1128 1060.0,1112.0 1076.0,1112.0" fill="#1D59A5"/>
+<text x="393" y="1107" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0">Normal route</text>
+<text x="1088" y="1107" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0">After failover</text>
+<rect x="65" y="1130" width="534" height="154" rx="16" fill="#EDF5FF" stroke="#AAC8EA" stroke-width="2"/>
+<text x="89" y="1168" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0.7">PRIVATE DB A</text>
+<text x="575" y="1168" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">10.0.21.0/24</text>
+<text x="89" y="1214" font-family="Arial, Liberation Sans, sans-serif" font-size="30" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Primary</text>
+<text x="89" y="1253" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Accepts reads and inserts</text>
+<rect x="841" y="1130" width="534" height="154" rx="16" fill="#EDF5FF" stroke="#AAC8EA" stroke-width="2"/>
+<text x="865" y="1168" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0.7">PRIVATE DB B</text>
+<text x="1351" y="1168" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#1D59A5" font-weight="700" text-anchor="end" letter-spacing="0">10.0.22.0/24</text>
+<text x="865" y="1214" font-family="Arial, Liberation Sans, sans-serif" font-size="30" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Standby</text>
+<text x="865" y="1253" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Promoted if the primary fails</text>
+<polyline points="600,1212 838,1212" fill="none" stroke="#1D59A5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="838,1212 822.0,1220.0 822.0,1204.0" fill="#1D59A5"/>
+<text x="720" y="1190" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="middle" letter-spacing="0">Synchronous</text>
+<text x="720" y="1245" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="middle" letter-spacing="0">replication</text>
+<text x="720" y="1333" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#112D46" font-weight="700" text-anchor="middle" letter-spacing="0">All subnets use the VPC local route. Private subnets have no internet default route.</text>
+<text x="59" y="1414" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#5D4496" font-weight="700" text-anchor="start" letter-spacing="0">One regional queue serves both zones.</text>
+<text x="59" y="1453" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Each app subnet has an endpoint. Allow TCP 443 from sg-app to sg-endpoints and to the S3 prefix list.</text>
+<text x="59" y="1490" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">The API returns 202 after SQS accepts the request. The writer deletes the message after the database commits.</text>
+</svg>

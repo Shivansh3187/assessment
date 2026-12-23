@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1520" width="1440" height="1520" role="img" aria-labelledby="title desc"><title id="title">Daily release and automatic recovery</title><desc id="desc">A tested commit is built once. The same immutable digest goes to staging and production. A failed rollout or synthetic check restores the previous task definition in that environment. Failed tests stop before building.</desc>
+<rect x="0" y="0" width="1440" height="1520" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1440" height="116" rx="0" fill="#112D46" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="116" rx="0" fill="#46D1B5" stroke="none" stroke-width="2"/>
+<text x="51" y="38" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#85E2CD" font-weight="700" text-anchor="start" letter-spacing="1.5">PLACEMENT PORTAL     /     02     CI/CD</text>
+<text x="49" y="87" font-family="Arial, Liberation Sans, sans-serif" font-size="40" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">Promote one image through both environments</text>
+<text x="1384" y="82" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#DEF3FB" font-weight="700" text-anchor="end" letter-spacing="0">GitHub Actions   /   ECR   /   ECS</text>
+<text x="64" y="171" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="1.3">RELEASE PATH</text>
+<text x="934" y="171" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="1.3">FAILURE PATH</text>
+<rect x="56" y="198" width="684" height="159" rx="16" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="81" y="241" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">01</text>
+<text x="138" y="242" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Commit and test</text>
+<text x="83" y="283" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Lint, unit tests and PostgreSQL retry tests.</text>
+<text x="83" y="317" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">A pull request stops here. A main push can ship.</text>
+<rect x="914" y="198" width="470" height="159" rx="16" fill="#FFF3F1" stroke="#EFC1BB" stroke-width="2"/>
+<text x="940" y="243" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Stop before release</text>
+<text x="940" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Keep the current release. Fix the</text>
+<text x="940" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">failed step and push a new commit.</text>
+<polyline points="741,277 911,277" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="911,277 895.0,285.0 895.0,269.0" fill="#AC3435"/>
+<text x="828" y="258" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#AC3435" font-weight="700" text-anchor="middle" letter-spacing="0">Fail</text>
+<polyline points="398,359 398,412" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="398,412 390.0,396.0 406.0,396.0" fill="#076C61"/>
+<text x="422" y="392" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Main passes</text>
+<rect x="56" y="414" width="684" height="157" rx="16" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="81" y="457" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">02</text>
+<text x="138" y="458" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Build once and push to ECR</text>
+<text x="83" y="499" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Tag the build with the commit and run ID.</text>
+<text x="83" y="533" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Resolve the immutable image@sha256 digest.</text>
+<polyline points="741,492 826,492 826,315 911,315" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="911,315 895.0,323.0 895.0,307.0" fill="#AC3435"/>
+<text x="866" y="471" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#AC3435" font-weight="700" text-anchor="middle" letter-spacing="0">Fail</text>
+<polyline points="398,573 398,628" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="398,628 390.0,612.0 406.0,612.0" fill="#076C61"/>
+<text x="422" y="607" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Digest</text>
+<rect x="56" y="630" width="684" height="191" rx="16" fill="#ECF8F4" stroke="#A3D6CA" stroke-width="2"/>
+<text x="81" y="673" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">03</text>
+<text x="138" y="674" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Deploy to staging</text>
+<text x="83" y="715" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Save the healthy task revision. Roll out the digest.</text>
+<text x="83" y="749" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Verify the active revision and three /readyz checks.</text>
+<text x="83" y="783" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Submit twice and confirm one saved application.</text>
+<polyline points="398,823 398,878" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="398,878 390.0,862.0 406.0,862.0" fill="#076C61"/>
+<text x="422" y="857" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Pass</text>
+<rect x="56" y="880" width="684" height="125" rx="16" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="81" y="923" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">04</text>
+<text x="138" y="924" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Approve production</text>
+<text x="83" y="965" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Review staging results and the release digest.</text>
+<polyline points="398,1007 398,1062" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="398,1062 390.0,1046.0 406.0,1046.0" fill="#076C61"/>
+<text x="422" y="1041" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Approved</text>
+<rect x="56" y="1064" width="684" height="191" rx="16" fill="#ECF8F4" stroke="#A3D6CA" stroke-width="2"/>
+<text x="81" y="1107" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">05</text>
+<text x="138" y="1108" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Deploy to production</text>
+<text x="83" y="1149" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Save the current production revision.</text>
+<text x="83" y="1183" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Use the same digest and repeat all checks.</text>
+<text x="83" y="1217" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Keep healthy tasks serving during replacement.</text>
+<polyline points="398,1257 398,1312" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="398,1312 390.0,1296.0 406.0,1296.0" fill="#076C61"/>
+<text x="422" y="1291" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Pass</text>
+<rect x="56" y="1314" width="684" height="142" rx="16" fill="#112D46" stroke="none" stroke-width="2"/>
+<text x="83" y="1368" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">Release complete</text>
+<text x="83" y="1411" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#D6F6F0" font-weight="400" text-anchor="start" letter-spacing="0">Watch p95, 5xx responses and queue age.</text>
+<rect x="914" y="423" width="470" height="178" rx="16" fill="#FFF3F1" stroke="#EFC1BB" stroke-width="2"/>
+<text x="940" y="468" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Detect a bad release</text>
+<text x="940" y="510" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">A task fails, the revision differs,</text>
+<text x="940" y="543" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">a probe fails or the synthetic</text>
+<text x="940" y="576" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">submission test fails.</text>
+<polyline points="741,719 826,719 826,514 911,514" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="911,514 895.0,522.0 895.0,506.0" fill="#AC3435"/>
+<polyline points="741,1159 826,1159 826,718" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="783" y="700" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#AC3435" font-weight="700" text-anchor="middle" letter-spacing="0">Fail</text>
+<text x="783" y="1140" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#AC3435" font-weight="700" text-anchor="middle" letter-spacing="0">Fail</text>
+<rect x="819" y="712" width="14" height="14" rx="7" fill="#AC3435" stroke="none" stroke-width="2"/>
+<polyline points="1149,602 1149,684" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1149,684 1141.0,668.0 1157.0,668.0" fill="#AC3435"/>
+<rect x="914" y="686" width="470" height="216" rx="16" fill="#FFF3F1" stroke="#EFC1BB" stroke-width="2"/>
+<text x="940" y="731" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Restore the saved revision</text>
+<text x="940" y="773" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">ECS can roll back a failed rollout.</text>
+<text x="940" y="806" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">The workflow also restores this</text>
+<text x="940" y="839" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">environment’s previous task ARN.</text>
+<text x="940" y="872" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Its image is pinned by digest.</text>
+<polyline points="1149,904 1149,965" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1149,965 1141.0,949.0 1157.0,949.0" fill="#AC3435"/>
+<rect x="914" y="967" width="470" height="185" rx="16" fill="#FFF3F1" stroke="#EFC1BB" stroke-width="2"/>
+<text x="940" y="1012" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Verify recovery</text>
+<text x="940" y="1054" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Wait until ECS is stable. Verify</text>
+<text x="940" y="1087" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">the old ARN and three HTTP 200</text>
+<text x="940" y="1120" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">responses from /readyz.</text>
+<polyline points="1149,1154 1149,1235" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1149,1235 1141.0,1219.0 1157.0,1219.0" fill="#AC3435"/>
+<rect x="914" y="1237" width="470" height="219" rx="16" fill="#8F3036" stroke="none" stroke-width="2"/>
+<text x="940" y="1288" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">Keep the release failed</text>
+<text x="940" y="1330" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="start" letter-spacing="0">Block promotion and alert on-call.</text>
+<text x="940" y="1362" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="start" letter-spacing="0">If recovery fails, escalate and</text>
+<text x="940" y="1394" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="start" letter-spacing="0">freeze further releases.</text>
+<text x="940" y="1426" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="start" letter-spacing="0">Keep the previous image in ECR.</text>
+<text x="59" y="1500" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="700" text-anchor="start" letter-spacing="0">Design only. App tests and smoke tests are pseudocode. Cloud deployment and recovery are untested.</text>
+</svg>

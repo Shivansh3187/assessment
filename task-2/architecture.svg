@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1610" width="1440" height="1610" role="img" aria-labelledby="title desc"><title id="title">Delivery notifications and throttling</title><desc id="desc">Left, a partner 429 makes Lambda enqueue a new copy and report success. The current dead-letter route is unknown. Right, Lambda paces requests and retries the same item after a delay. SQS sends persistent failures to a dead-letter queue for inspection. The proposed CloudWatch alarms reach the service on-call through SNS and a pager.</desc>
+<rect x="0" y="0" width="1440" height="1610" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1440" height="120" rx="0" fill="#112D46" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="12" height="120" rx="0" fill="#46D1B5" stroke="none" stroke-width="2"/>
+<text x="49" y="40" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#85E2CD" font-weight="700" text-anchor="start" letter-spacing="1.4">TASK 2     /     DELIVERY NOTIFICATIONS</text>
+<text x="47" y="91" font-family="Arial, Liberation Sans, sans-serif" font-size="44" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">How to stop the retry loop</text>
+<text x="1388" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#E6F7F5" font-weight="700" text-anchor="end" letter-spacing="0">Partner limit   50 calls/s     •     Age target   &lt; 120 s</text>
+<rect x="34" y="152" width="667" height="1058" rx="22" fill="#FEF7F5" stroke="#EDD0CB" stroke-width="2"/>
+<rect x="739" y="152" width="667" height="1058" rx="22" fill="#F0FAF7" stroke="#B6DBD0" stroke-width="2"/>
+<text x="68" y="200" font-family="Arial, Liberation Sans, sans-serif" font-size="30" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">01   Current behaviour</text>
+<text x="1374" y="200" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#076C61" font-weight="700" text-anchor="end" letter-spacing="1.3">PROPOSED</text>
+<text x="772" y="200" font-family="Arial, Liberation Sans, sans-serif" font-size="30" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">02   Controlled retries</text>
+<rect x="75" y="234" width="517" height="128" rx="14" fill="#FFFFFF" stroke="#DDC2BF" stroke-width="2"/>
+<text x="98" y="273" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Amazon SQS</text>
+<text x="98" y="310" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">At 14:20, the oldest message is</text>
+<text x="98" y="341" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">530 seconds old. New copies return here.</text>
+<polyline points="217,364 217,421" fill="none" stroke="#112D46" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="217,421 209.0,405.0 225.0,405.0" fill="#112D46"/>
+<text x="235" y="399.5" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Queue delivers work</text>
+<rect x="75" y="423" width="517" height="127" rx="14" fill="#FFFFFF" stroke="#C6D6E4" stroke-width="2"/>
+<text x="98" y="462" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">AWS Lambda</text>
+<text x="98" y="499" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">At 14:00 concurrency rose from</text>
+<text x="98" y="530" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">20 to 100. Each job takes about 1 s.</text>
+<polyline points="217,552 217,609" fill="none" stroke="#112D46" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="217,609 209.0,593.0 225.0,593.0" fill="#112D46"/>
+<text x="235" y="587.5" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">One call per attempt</text>
+<rect x="75" y="611" width="517" height="126" rx="14" fill="#FFFFFF" stroke="#C6D6E4" stroke-width="2"/>
+<text x="98" y="650" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Partner API</text>
+<text x="98" y="687" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">At 14:20, 21 sends/s succeed and</text>
+<text x="98" y="718" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">68 calls/s return HTTP 429.</text>
+<polyline points="217,739 217,801" fill="none" stroke="#AC3435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="217,801 209.0,785.0 225.0,785.0" fill="#AC3435"/>
+<text x="235" y="777.0" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">429  /  Too many requests</text>
+<rect x="75" y="803" width="517" height="161" rx="14" fill="#FFF3F1" stroke="#E2A6A1" stroke-width="2"/>
+<text x="98" y="842" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Lambda sends another copy</text>
+<text x="98" y="879" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">The handler catches the 429 and puts</text>
+<text x="98" y="910" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">a fresh copy on SQS. It returns success,</text>
+<text x="98" y="941" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">so Lambda shows almost no errors.</text>
+<polyline points="593,880 647,880 647,298 595,298" fill="none" stroke="#AC3435" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="595,298 611.0,290.0 611.0,306.0" fill="#AC3435"/>
+<g transform="translate(639,592) rotate(-90)">
+<rect x="-146" y="-19" width="292" height="37" rx="5" fill="#FEF7F5" stroke="none" stroke-width="2"/>
+<text x="0" y="8" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#AC3435" font-weight="700" text-anchor="middle" letter-spacing="0">Immediate retry</text>
+</g>
+<rect x="75" y="1019" width="580" height="155" rx="14" fill="#FFFFFF" stroke="#D8C7C7" stroke-width="2"/>
+<text x="98" y="1057" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#AC3435" font-weight="700" text-anchor="start" letter-spacing="0">Unverified assumption about the DLQ</text>
+<text x="98" y="1094" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">This queue may feed the DLQ. Inspect the 61</text>
+<text x="98" y="1125" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">entries before linking them to 429s. Sending</text>
+<text x="98" y="1156" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">a new copy can reset the receive count.</text>
+<rect x="837" y="234" width="517" height="128" rx="14" fill="#FFFFFF" stroke="#ABCDC5" stroke-width="2"/>
+<text x="860" y="273" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Amazon SQS</text>
+<text x="860" y="310" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Keep the original item and its stable</text>
+<text x="860" y="341" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">notification ID through each retry.</text>
+<polyline points="962,364 962,421" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="962,421 954.0,405.0 970.0,405.0" fill="#076C61"/>
+<text x="980" y="399.5" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Receive original item</text>
+<rect x="837" y="423" width="517" height="127" rx="14" fill="#FFFFFF" stroke="#C6D6E4" stroke-width="2"/>
+<text x="860" y="462" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Lambda checks the ID</text>
+<text x="860" y="499" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Skip confirmed sends. Use one shared</text>
+<text x="860" y="530" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">45 calls/s cap for all attempts.</text>
+<polyline points="962,552 962,609" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="962,609 954.0,593.0 970.0,593.0" fill="#076C61"/>
+<text x="980" y="587.5" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">Call only if still needed</text>
+<rect x="837" y="611" width="517" height="126" rx="14" fill="#FFFFFF" stroke="#C6D6E4" stroke-width="2"/>
+<text x="860" y="650" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Partner API</text>
+<text x="860" y="687" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">On success, Lambda records delivery</text>
+<text x="860" y="718" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">and acknowledges the message.</text>
+<polyline points="962,739 962,801" fill="none" stroke="#5D4496" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="962,801 954.0,785.0 970.0,785.0" fill="#5D4496"/>
+<text x="980" y="777.0" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#5D4496" font-weight="700" text-anchor="start" letter-spacing="0">429  /  Retry later</text>
+<rect x="837" y="803" width="517" height="161" rx="14" fill="#F3EFFB" stroke="#C4B1E1" stroke-width="2"/>
+<text x="860" y="842" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#5D4496" font-weight="700" text-anchor="start" letter-spacing="0">Lambda delays the same item</text>
+<text x="860" y="879" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Use Retry-After and backoff with jitter.</text>
+<text x="860" y="910" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Change visibility and report this item</text>
+<text x="860" y="941" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">as failed. SQS retries it after the delay.</text>
+<polyline points="1355,876 1381,876 1381,298 1357,298" fill="none" stroke="#5D4496" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1357,298 1373.0,290.0 1373.0,306.0" fill="#5D4496"/>
+<polyline points="835,301 781,301 781,1094 834,1094" fill="none" stroke="#1D59A5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="834,1094 818.0,1102.0 818.0,1086.0" fill="#1D59A5"/>
+<g transform="translate(781,674) rotate(-90)">
+<rect x="-182" y="-21" width="364" height="41" rx="5" fill="#F0FAF7" stroke="none" stroke-width="2"/>
+<text x="0" y="8" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#1D59A5" font-weight="700" text-anchor="middle" letter-spacing="0">Still failing after 5 receives</text>
+</g>
+<rect x="837" y="1019" width="517" height="155" rx="14" fill="#EDF5FF" stroke="#ADC9EA" stroke-width="2"/>
+<text x="860" y="1058" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#1D59A5" font-weight="700" text-anchor="start" letter-spacing="0">Dead-letter queue (DLQ)</text>
+<text x="860" y="1095" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Inspect and fix the cause. With approval,</text>
+<text x="860" y="1126" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">return up to five valid, unsent items to</text>
+<text x="860" y="1157" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">SQS at 1/s within the cap.</text>
+<text x="47" y="1266" font-family="Arial, Liberation Sans, sans-serif" font-size="29" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">03   Proposed alert route</text>
+<text x="1394" y="1264" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#3D566C" font-weight="700" text-anchor="end" letter-spacing="0">Assumption   •   SNS is connected to the team pager.</text>
+<rect x="45" y="1294" width="363" height="155" rx="14" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="68" y="1333" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">Queue and API</text>
+<text x="68" y="1370" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">SQS oldest age and a</text>
+<text x="68" y="1401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">custom count of HTTP</text>
+<text x="68" y="1432" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">429 responses.</text>
+<polyline points="410,1371 466,1371" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="466,1371 450.0,1379.0 450.0,1363.0" fill="#076C61"/>
+<rect x="468" y="1294" width="447" height="155" rx="14" fill="#F3F7FB" stroke="#C6D6E4" stroke-width="2"/>
+<text x="491" y="1333" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#112D46" font-weight="700" text-anchor="start" letter-spacing="0">CloudWatch alarms</text>
+<text x="491" y="1370" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Age ≥120 s for two minutes</text>
+<text x="491" y="1401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">or at least 60 partner 429s</text>
+<text x="491" y="1432" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">in one minute.</text>
+<polyline points="917,1371 975,1371" fill="none" stroke="#076C61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="975,1371 959.0,1379.0 959.0,1363.0" fill="#076C61"/>
+<rect x="977" y="1294" width="417" height="155" rx="14" fill="#ECF8F4" stroke="#B4DFD2" stroke-width="2"/>
+<text x="1000" y="1333" font-family="Arial, Liberation Sans, sans-serif" font-size="27" fill="#076C61" font-weight="700" text-anchor="start" letter-spacing="0">SNS → team pager</text>
+<text x="1000" y="1370" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Page the service on-call.</text>
+<text x="1000" y="1401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">Check age and reduce the</text>
+<text x="1000" y="1432" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#3D566C" font-weight="400" text-anchor="start" letter-spacing="0">call rate if throttled.</text>
+<rect x="45" y="1486" width="1349" height="89" rx="13" fill="#112D46" stroke="none" stroke-width="2"/>
+<text x="70" y="1521" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#92E3CE" font-weight="700" text-anchor="start" letter-spacing="0">Before enabling the proposed paths</text>
+<text x="70" y="1555" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#FFFFFF" font-weight="400" text-anchor="start" letter-spacing="0">Verify the source queue’s redrive policy, enable ReportBatchItemFailures and test the paging route.</text>
+</svg>
